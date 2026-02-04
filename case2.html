@@ -311,50 +311,94 @@
             letter-spacing: 2px;
         }
 
-        /* Interactive buttons */
+        /* Action buttons - View Detail & Simulate */
+        .action-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            align-items: center;
+            margin: 48px 0 40px;
+            padding: 0 10px;
+        }
+
         .interactive-btn {
-            background: linear-gradient(135deg, var(--primary), var(--danger));
-            border: none;
-            color: white;
-            padding: 15px 40px;
-            font-size: 1.1rem;
-            border-radius: 30px;
-            cursor: pointer;
-            transition: all 0.3s;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            margin: 20px 10px;
             position: relative;
-            overflow: hidden;
+            border: none;
+            padding: 16px 32px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 14px;
+            cursor: pointer;
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            letter-spacing: 0.5px;
             text-decoration: none;
-            display: inline-block;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            min-width: 200px;
+            overflow: hidden;
         }
 
-        .interactive-btn::before {
-            content: '';
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            width: 0;
-            height: 0;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.3);
-            transform: translate(-50%, -50%);
-            transition: width 0.6s, height 0.6s;
+        .interactive-btn .btn-icon {
+            font-size: 1.2em;
+            line-height: 1;
         }
 
-        .interactive-btn:hover::before {
-            width: 300px;
-            height: 300px;
+        .interactive-btn:not(.btn-detail):not(.btn-simulate) {
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--primary);
+            border: 2px solid rgba(0, 242, 254, 0.4);
         }
 
-        .interactive-btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 30px rgba(0, 242, 254, 0.4);
+        .interactive-btn:not(.btn-detail):not(.btn-simulate):hover {
+            background: rgba(0, 242, 254, 0.12);
+            box-shadow: 0 0 20px rgba(0, 242, 254, 0.25);
         }
 
-        .interactive-btn:active {
-            transform: translateY(0);
+        /* View Detailed Analysis - outline / secondary */
+        .btn-detail {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid rgba(0, 242, 254, 0.6);
+            box-shadow: 0 0 0 0 rgba(0, 242, 254, 0.2);
+        }
+
+        .btn-detail:hover {
+            background: rgba(0, 242, 254, 0.12);
+            border-color: var(--primary);
+            box-shadow: 0 0 28px rgba(0, 242, 254, 0.35), inset 0 0 20px rgba(0, 242, 254, 0.05);
+            transform: translateY(-4px);
+        }
+
+        .btn-detail:active {
+            transform: translateY(-2px);
+        }
+
+        /* Simulate - primary CTA */
+        .btn-simulate {
+            background: linear-gradient(135deg, rgba(0, 242, 254, 0.95) 0%, rgba(0, 200, 220, 0.9) 50%, rgba(255, 77, 77, 0.9) 100%);
+            background-size: 200% 200%;
+            color: #000;
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 4px 24px rgba(0, 242, 254, 0.4), 0 0 0 1px rgba(0, 0, 0, 0.1) inset;
+            animation: btnSimulateGlow 3s ease-in-out infinite;
+        }
+
+        .btn-simulate:hover {
+            background-position: 100% 50%;
+            box-shadow: 0 8px 36px rgba(0, 242, 254, 0.55), 0 0 40px rgba(255, 77, 77, 0.25), inset 0 0 20px rgba(255, 255, 255, 0.1);
+            transform: translateY(-5px) scale(1.02);
+        }
+
+        .btn-simulate:active {
+            transform: translateY(-2px) scale(1);
+        }
+
+        @keyframes btnSimulateGlow {
+            0%, 100% { box-shadow: 0 4px 24px rgba(0, 242, 254, 0.4), 0 0 0 1px rgba(0, 0, 0, 0.1) inset; }
+            50% { box-shadow: 0 4px 28px rgba(0, 242, 254, 0.55), 0 0 0 1px rgba(0, 0, 0, 0.1) inset; }
         }
 
         /* Details panel */
@@ -470,145 +514,450 @@
             box-shadow: var(--glow-primary);
         }
 
-        /* Simulation panel */
+        /* Simulation panel - centered, full display */
         .simulation-panel {
             display: none;
             position: fixed;
             top: 0;
             left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.95);
+            right: 0;
+            bottom: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.92);
             z-index: 10000;
-            backdrop-filter: blur(10px);
+            backdrop-filter: blur(12px);
+            padding: 20px;
+            box-sizing: border-box;
+            overflow: auto;
         }
 
         .simulation-panel.active {
             display: flex;
+            flex-wrap: wrap;
             align-items: center;
+            align-content: center;
             justify-content: center;
         }
 
         .simulation-content {
-            background: rgba(10, 10, 10, 0.95);
-            border: 2px solid var(--primary);
-            border-radius: 20px;
-            padding: 40px;
-            max-width: 800px;
-            width: 90%;
+            background: linear-gradient(145deg, rgba(15, 20, 30, 0.98), rgba(5, 10, 18, 0.98));
+            border: 1px solid rgba(0, 242, 254, 0.4);
+            border-radius: 24px;
+            padding: 36px 40px;
+            max-width: 720px;
+            width: 100%;
+            max-height: calc(100vh - 40px);
+            overflow-y: auto;
+            margin: auto;
             position: relative;
-            animation: slideIn 0.3s;
+            animation: simSlideIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 0 60px rgba(0, 242, 254, 0.15), inset 0 1px 0 rgba(255,255,255,0.06);
+            box-sizing: border-box;
+            flex-shrink: 0;
         }
 
-        @keyframes slideIn {
-            from { transform: scale(0.8); opacity: 0; }
-            to { transform: scale(1); opacity: 1; }
+        @keyframes simSlideIn {
+            from { transform: scale(0.9) translateY(20px); opacity: 0; }
+            to { transform: scale(1) translateY(0); opacity: 1; }
         }
 
         .simulation-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 30px;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid rgba(0, 242, 254, 0.2);
         }
 
         .simulation-title {
-            font-size: 1.8rem;
+            font-size: 1.5rem;
+            font-weight: 700;
             color: var(--primary);
-            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .simulation-time {
+            font-size: 0.9rem;
+            color: var(--text-dim);
+            font-variant-numeric: tabular-nums;
         }
 
         .simulation-close {
-            background: none;
-            border: none;
-            color: var(--primary);
-            font-size: 2rem;
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,77,77,0.3);
+            color: var(--text-light);
+            font-size: 1.4rem;
             cursor: pointer;
             width: 40px;
             height: 40px;
             display: flex;
             align-items: center;
             justify-content: center;
-            border-radius: 50%;
-            transition: all 0.3s;
+            border-radius: 12px;
+            transition: all 0.25s;
         }
 
         .simulation-close:hover {
-            background: rgba(255, 77, 77, 0.2);
+            background: rgba(255, 77, 77, 0.25);
             color: var(--danger);
-            transform: rotate(90deg);
+            transform: scale(1.05);
+        }
+
+        .sim-phase-steps {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 28px;
+            position: relative;
+        }
+
+        .sim-phase-steps::before {
+            content: '';
+            position: absolute;
+            top: 14px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: rgba(255,255,255,0.1);
+            z-index: 0;
+        }
+
+        .sim-phase-step {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            flex: 1;
+        }
+
+        .sim-phase-dot {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            border: 2px solid rgba(0, 242, 254, 0.3);
+            margin: 0 auto 8px;
+            transition: all 0.4s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: bold;
+            color: transparent;
+        }
+
+        .sim-phase-step.active .sim-phase-dot {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: var(--bg-darker);
+            box-shadow: 0 0 20px rgba(0, 242, 254, 0.6);
+        }
+
+        .sim-phase-step.done .sim-phase-dot {
+            background: rgba(0, 242, 254, 0.4);
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .sim-phase-step.danger .sim-phase-dot {
+            background: var(--danger);
+            border-color: var(--danger);
+            color: white;
+            box-shadow: 0 0 20px rgba(255, 77, 77, 0.6);
+        }
+
+        .sim-phase-label {
+            font-size: 0.7rem;
+            color: var(--text-dim);
+            max-width: 70px;
+            margin: 0 auto;
+            line-height: 1.2;
+        }
+
+        .sim-phase-step.active .sim-phase-label,
+        .sim-phase-step.danger .sim-phase-label {
+            color: var(--primary);
+        }
+
+        .sim-phase-step.danger .sim-phase-label {
+            color: var(--danger);
+        }
+
+        /* Pipe schematic - diagram-style (main line + dead-leg) */
+        .sim-pipe-schematic {
+            height: 130px;
+            background: linear-gradient(180deg, rgba(0,0,0,0.4) 0%, rgba(0,0,0,0.25) 100%);
+            border-radius: 16px;
+            margin-bottom: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(0, 242, 254, 0.25);
+            position: relative;
+            overflow: hidden;
+            padding: 14px 20px;
+        }
+
+        .sim-pipe-model-view {
+            position: relative;
+            width: 100%;
+            min-height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Main pipeline (horizontal) */
+        .sim-pipe-main {
+            width: 80%;
+            max-width: 220px;
+            height: 18px;
+            background: linear-gradient(180deg, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.05) 100%);
+            border-radius: 9px;
+            border: 2px solid rgba(0, 242, 254, 0.5);
+            position: relative;
+            transition: all 0.5s ease;
+        }
+
+        /* Dead-leg (vertical stub - corrosion point) */
+        .sim-pipe-deadleg {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            width: 14px;
+            height: 28px;
+            background: linear-gradient(180deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.04) 100%);
+            border: 2px solid rgba(0, 242, 254, 0.45);
+            border-radius: 0 0 7px 7px;
+            border-top: none;
+            margin-top: 9px;
+            transition: all 0.5s ease;
+        }
+
+        /* Leak point (at bottom of dead-leg) */
+        .sim-pipe-leak {
+            position: absolute;
+            left: 50%;
+            top: calc(50% + 38px);
+            transform: translate(-50%, -50%);
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: transparent;
+            border: 2px solid transparent;
+            opacity: 0;
+            transition: all 0.4s;
+        }
+
+        /* Gas cloud (below dead-leg, from leak) */
+        .sim-gas-cloud {
+            position: absolute;
+            left: 50%;
+            top: calc(50% + 52px);
+            transform: translate(-50%, -50%);
+            width: 40px;
+            height: 28px;
+            background: radial-gradient(ellipse, rgba(0, 242, 254, 0.2), transparent 70%);
+            border-radius: 50%;
+            opacity: 0;
+            transition: opacity 0.4s;
+            pointer-events: none;
+        }
+
+        /* Phase 0: Normal */
+        .sim-pipe-schematic.phase-0 .sim-pipe-main { border-color: rgba(0, 242, 254, 0.5); }
+        .sim-pipe-schematic.phase-0 .sim-pipe-deadleg { border-color: rgba(0, 242, 254, 0.4); opacity: 0.9; }
+        .sim-pipe-schematic.phase-0 .sim-pipe-leak { opacity: 0; }
+        .sim-pipe-schematic.phase-0 .sim-gas-cloud { opacity: 0; }
+
+        /* Phase 1: Leak starts at dead-leg */
+        .sim-pipe-schematic.phase-1 .sim-pipe-main { border-color: var(--warning); }
+        .sim-pipe-schematic.phase-1 .sim-pipe-deadleg { border-color: var(--warning); box-shadow: 0 0 10px rgba(255, 170, 0, 0.3); }
+        .sim-pipe-schematic.phase-1 .sim-pipe-leak {
+            opacity: 1;
+            background: rgba(255, 170, 0, 0.7);
+            border-color: var(--warning);
+            box-shadow: 0 0 12px rgba(255, 170, 0, 0.5);
+            animation: leakPulse 2s ease-in-out infinite;
+        }
+        .sim-pipe-schematic.phase-1 .sim-gas-cloud {
+            opacity: 0.5;
+            background: radial-gradient(ellipse, rgba(0, 242, 254, 0.25), transparent 70%);
+            width: 44px;
+            height: 32px;
+            animation: gasDrift 3.5s ease-in-out infinite;
+        }
+
+        /* Phase 2: Concentration building */
+        .sim-pipe-schematic.phase-2 .sim-pipe-main { border-color: var(--warning); box-shadow: 0 0 12px rgba(255, 170, 0, 0.2); }
+        .sim-pipe-schematic.phase-2 .sim-pipe-deadleg { border-color: var(--warning); }
+        .sim-pipe-schematic.phase-2 .sim-pipe-leak {
+            background: rgba(255, 170, 0, 0.85);
+            border-color: var(--warning);
+            animation: leakPulse 1.2s ease-in-out infinite;
+        }
+        .sim-pipe-schematic.phase-2 .sim-gas-cloud {
+            opacity: 0.75;
+            background: radial-gradient(ellipse, rgba(255, 170, 0, 0.35), transparent 70%);
+            width: 56px;
+            height: 40px;
+            animation: gasDrift 2.5s ease-in-out infinite;
+        }
+
+        /* Phase 3: At LEL */
+        .sim-pipe-schematic.phase-3 .sim-pipe-main { border-color: var(--danger); box-shadow: 0 0 18px rgba(255, 77, 77, 0.25); }
+        .sim-pipe-schematic.phase-3 .sim-pipe-deadleg { border-color: var(--danger); }
+        .sim-pipe-schematic.phase-3 .sim-pipe-leak {
+            background: rgba(255, 77, 77, 0.85);
+            border-color: var(--danger);
+            box-shadow: 0 0 18px rgba(255, 77, 77, 0.6);
+            animation: leakPulse 0.9s ease-in-out infinite;
+        }
+        .sim-pipe-schematic.phase-3 .sim-gas-cloud {
+            opacity: 1;
+            background: radial-gradient(ellipse, rgba(255, 77, 77, 0.4), transparent 70%);
+            width: 64px;
+            height: 46px;
+            animation: gasDrift 1.5s ease-in-out infinite;
+        }
+
+        /* Phase 4: Explosion imminent */
+        .sim-pipe-schematic.phase-4 .sim-pipe-main {
+            border-color: var(--danger);
+            box-shadow: 0 0 22px rgba(255, 77, 77, 0.45);
+            animation: pipeShake 0.28s infinite;
+        }
+        .sim-pipe-schematic.phase-4 .sim-pipe-deadleg { border-color: var(--danger); }
+        .sim-pipe-schematic.phase-4 .sim-pipe-leak {
+            background: rgba(255, 77, 77, 0.95);
+            border-color: var(--danger);
+            box-shadow: 0 0 22px rgba(255, 77, 77, 0.8);
+            animation: leakPulse 0.45s ease-in-out infinite;
+        }
+        .sim-pipe-schematic.phase-4 .sim-gas-cloud {
+            opacity: 1;
+            background: radial-gradient(ellipse, rgba(255, 77, 77, 0.55), transparent 65%);
+            width: 72px;
+            height: 52px;
+            animation: gasDrift 0.9s ease-in-out infinite;
+        }
+
+        @keyframes pipeShake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-2px); }
+            75% { transform: translateX(2px); }
+        }
+
+        @keyframes leakPulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.9; }
+            50% { transform: translate(-50%, -50%) scale(1.2); opacity: 1; }
+        }
+
+        @keyframes gasDrift {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); }
+            50% { transform: translate(-50%, -50%) scale(1.06); }
+        }
+
+        .sim-model-caption {
+            font-size: 0.72rem;
+            color: var(--text-dim);
+            margin-top: 10px;
+            text-align: center;
+            min-height: 18px;
+            transition: color 0.3s;
+            line-height: 1.3;
+        }
+
+        .sim-pipe-schematic.phase-0 .sim-model-caption { color: var(--primary); }
+        .sim-pipe-schematic.phase-1 .sim-model-caption,
+        .sim-pipe-schematic.phase-2 .sim-model-caption { color: var(--warning); }
+        .sim-pipe-schematic.phase-3 .sim-model-caption,
+        .sim-pipe-schematic.phase-4 .sim-model-caption { color: var(--danger); }
+
+        .simulation-status {
+            text-align: center;
+            margin: 16px 0 20px;
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--primary);
+            min-height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 16px;
+            background: rgba(0, 242, 254, 0.06);
+            border-radius: 12px;
+            border: 1px solid rgba(0, 242, 254, 0.2);
+            transition: all 0.3s;
+        }
+
+        .simulation-status.warning {
+            color: var(--warning);
+            background: rgba(255, 170, 0, 0.08);
+            border-color: rgba(255, 170, 0, 0.3);
+            animation: pulse 1.2s infinite;
+        }
+
+        .simulation-status.danger {
+            color: var(--danger);
+            background: rgba(255, 77, 77, 0.1);
+            border-color: rgba(255, 77, 77, 0.4);
+            animation: pulse 0.6s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.75; }
         }
 
         .simulation-gauge {
-            margin: 30px 0;
+            margin: 18px 0;
         }
 
         .gauge-label {
             display: flex;
             justify-content: space-between;
-            margin-bottom: 10px;
-            font-size: 1.1rem;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
             color: var(--text-light);
         }
 
         .gauge-bar-container {
             width: 100%;
-            height: 40px;
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 20px;
+            height: 32px;
+            background: rgba(255, 255, 255, 0.06);
+            border-radius: 16px;
             overflow: hidden;
             position: relative;
-            border: 2px solid rgba(0, 242, 254, 0.3);
+            border: 1px solid rgba(0, 242, 254, 0.2);
         }
 
         .gauge-bar {
             height: 100%;
-            background: linear-gradient(90deg, var(--primary), var(--danger));
-            border-radius: 20px;
-            transition: width 0.3s ease-out;
-            display: flex;
-            align-items: center;
-            justify-content: flex-end;
-            padding-right: 15px;
-            color: white;
-            font-weight: bold;
-            font-size: 1.1rem;
-            box-shadow: 0 0 20px rgba(0, 242, 254, 0.5);
+            border-radius: 16px;
+            transition: width 0.35s ease-out;
+            position: relative;
+            z-index: 1;
         }
 
         .gauge-value {
             position: absolute;
-            right: 15px;
+            right: 12px;
             top: 50%;
             transform: translateY(-50%);
             color: white;
-            font-weight: bold;
-            font-size: 1.1rem;
-            z-index: 1;
+            font-weight: 700;
+            font-size: 0.95rem;
+            z-index: 2;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.5);
         }
 
-        .simulation-status {
-            text-align: center;
-            margin: 20px 0;
-            font-size: 1.3rem;
-            color: var(--primary);
-            font-weight: bold;
-            min-height: 40px;
-        }
-
-        .simulation-status.warning {
-            color: var(--warning);
-            animation: pulse 1s infinite;
-        }
-
-        .simulation-status.danger {
-            color: var(--danger);
-            animation: pulse 0.5s infinite;
-        }
-
-        @keyframes pulse {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.6; }
+        .gauge-hint {
+            margin-top: 5px;
+            font-size: 0.8rem;
+            color: var(--text-dim);
         }
 
         .explosion-effect {
@@ -619,23 +968,16 @@
             width: 0;
             height: 0;
             border-radius: 50%;
-            background: radial-gradient(circle, rgba(255, 77, 77, 0.8), transparent);
+            background: radial-gradient(circle, rgba(255, 77, 77, 0.9) 0%, rgba(255, 77, 77, 0.4) 40%, transparent 70%);
             pointer-events: none;
             z-index: 10001;
-            animation: explode 1s ease-out;
+            animation: explode 1.2s ease-out forwards;
         }
 
         @keyframes explode {
-            0% {
-                width: 0;
-                height: 0;
-                opacity: 1;
-            }
-            100% {
-                width: 200vw;
-                height: 200vh;
-                opacity: 0;
-            }
+            0% { width: 0; height: 0; opacity: 1; }
+            50% { opacity: 1; }
+            100% { width: 200vw; height: 200vh; opacity: 0; }
         }
 
         .image-section-title {
@@ -862,12 +1204,14 @@
                     </div>
                 </div>
 
-                <!-- Interactive buttons -->
-                <div style="text-align: center; margin: 40px 0;">
-                    <button class="interactive-btn" onclick="toggleDetails('details2')">
+                <!-- Action buttons -->
+                <div class="action-buttons">
+                    <button class="interactive-btn btn-detail" onclick="toggleDetails('details2')">
+                        <span class="btn-icon">📋</span>
                         View Detailed Analysis
                     </button>
-                    <button class="interactive-btn" onclick="simulateLeakage()">
+                    <button class="interactive-btn btn-simulate" onclick="simulateLeakage()">
+                        <span class="btn-icon">▶</span>
                         Simulate Leakage Process
                     </button>
                 </div>
@@ -914,27 +1258,63 @@
     </div>
 
     <!-- Simulation Panel -->
-    <div class="simulation-panel" id="simulationPanel">
+    <div class="simulation-panel" id="simulationPanel" onclick="event.target === this && closeSimulation()">
         <div class="simulation-content" onclick="event.stopPropagation()">
             <div class="simulation-header">
-                <div class="simulation-title">Hydrogen Leakage Simulation</div>
-                <button class="simulation-close" onclick="closeSimulation()">&times;</button>
+                <div>
+                    <div class="simulation-title">Hydrogen Leakage & Explosion Simulation</div>
+                    <div class="simulation-time" id="simTime">Sim Time: 0:00</div>
+                </div>
+                <button class="simulation-close" onclick="closeSimulation()" title="Close">&times;</button>
             </div>
-            
-            <div class="simulation-status" id="simStatus">System Normal</div>
+
+            <!-- Phase progress -->
+            <div class="sim-phase-steps" id="simPhaseSteps">
+                <div class="sim-phase-step" data-phase="0">
+                    <div class="sim-phase-dot">1</div>
+                    <div class="sim-phase-label">Normal</div>
+                </div>
+                <div class="sim-phase-step" data-phase="1">
+                    <div class="sim-phase-dot">2</div>
+                    <div class="sim-phase-label">Leak</div>
+                </div>
+                <div class="sim-phase-step" data-phase="2">
+                    <div class="sim-phase-dot">3</div>
+                    <div class="sim-phase-label">Concentration Up</div>
+                </div>
+                <div class="sim-phase-step" data-phase="3">
+                    <div class="sim-phase-dot">4</div>
+                    <div class="sim-phase-label">At LEL</div>
+                </div>
+                <div class="sim-phase-step" data-phase="4">
+                    <div class="sim-phase-dot">5</div>
+                    <div class="sim-phase-label">Explosion</div>
+                </div>
+            </div>
+
+            <!-- Pipe schematic - diagram model (main + dead-leg) -->
+            <div class="sim-pipe-schematic phase-0" id="simPipeSchematic">
+                <div class="sim-pipe-model-view">
+                    <div class="sim-pipe-main"></div>
+                    <div class="sim-pipe-deadleg"></div>
+                    <div class="sim-pipe-leak"></div>
+                    <div class="sim-gas-cloud"></div>
+                </div>
+                <div class="sim-model-caption" id="simModelCaption">Normal: pipeline + dead-leg, no leak</div>
+            </div>
+
+            <div class="simulation-status" id="simStatus">System Normal · HDS Unit Operating</div>
             
             <div class="simulation-gauge">
                 <div class="gauge-label">
-                    <span>Hydrogen Concentration</span>
+                    <span>H₂ Concentration</span>
                     <span id="concentrationValue">0.0%</span>
                 </div>
                 <div class="gauge-bar-container">
-                    <div class="gauge-bar" id="concentrationBar" style="width: 0%;"></div>
+                    <div class="gauge-bar" id="concentrationBar" style="width: 0%; background: linear-gradient(90deg, var(--primary), var(--warning));"></div>
                     <div class="gauge-value" id="concentrationValueOverlay">0.0%</div>
                 </div>
-                <div style="margin-top: 5px; font-size: 0.85rem; color: var(--text-dim);">
-                    Lower Explosive Limit: 4.0% | Upper Explosive Limit: 75.0%
-                </div>
+                <div class="gauge-hint">Lower Explosive Limit (LEL): 4.0% · Upper Explosive Limit (UEL): 75.0%</div>
             </div>
 
             <div class="simulation-gauge">
@@ -943,7 +1323,7 @@
                     <span id="leakageRate">0 m³/min</span>
                 </div>
                 <div class="gauge-bar-container">
-                    <div class="gauge-bar" id="leakageBar" style="width: 0%;"></div>
+                    <div class="gauge-bar" id="leakageBar" style="width: 0%; background: var(--primary);"></div>
                     <div class="gauge-value" id="leakageRateOverlay">0 m³/min</div>
                 </div>
             </div>
@@ -957,7 +1337,8 @@
                     <div class="gauge-bar" id="detectionBar" style="width: 100%; background: var(--primary);"></div>
                 </div>
             </div>
-        </div>
+
+            </div>
     </div>
 
     <!-- Footer -->
@@ -1009,8 +1390,25 @@
             alert(message);
         }
 
-        // Simulate leakage process
-        function simulateLeakage() {
+        let simTimeInterval = null;
+
+        function setSimPhase(phaseIndex, isDanger) {
+            const steps = document.querySelectorAll('#simPhaseSteps .sim-phase-step');
+            steps.forEach((step, i) => {
+                step.classList.remove('active', 'done', 'danger');
+                if (i < phaseIndex) step.classList.add('done');
+                else if (i === phaseIndex) step.classList.add(isDanger ? 'danger' : 'active');
+            });
+        }
+
+        function setSimTime(seconds) {
+            const m = Math.floor(seconds / 60);
+            const s = Math.floor(seconds % 60);
+            const el = document.getElementById('simTime');
+            if (el) el.textContent = 'Sim Time: ' + m + ':' + (s < 10 ? '0' : '') + s;
+        }
+
+        function runLeakageSimulation() {
             const panel = document.getElementById('simulationPanel');
             const statusEl = document.getElementById('simStatus');
             const concentrationBar = document.getElementById('concentrationBar');
@@ -1021,114 +1419,119 @@
             const leakageRateOverlay = document.getElementById('leakageRateOverlay');
             const detectionBar = document.getElementById('detectionBar');
             const detectionStatus = document.getElementById('detectionStatus');
+            const schematic = document.getElementById('simPipeSchematic');
 
             panel.classList.add('active');
             document.body.style.overflow = 'hidden';
+            schematic.className = 'sim-pipe-schematic phase-0';
+            const captionEl = document.getElementById('simModelCaption');
+            if (captionEl) captionEl.textContent = 'Normal: pipeline + dead-leg, no leak';
 
-            // Reset values
-            let concentration = 0;
-            let leakage = 0;
-            let detection = 100;
-            statusEl.textContent = 'System Operating Normally';
+            let concentration = 0, leakage = 0, detection = 100;
+            let simSeconds = 0;
+            if (simTimeInterval) clearInterval(simTimeInterval);
+            simTimeInterval = setInterval(() => { simSeconds++; setSimTime(simSeconds); }, 500);
+
+            statusEl.textContent = 'System Normal · HDS Unit Operating';
             statusEl.className = 'simulation-status';
+            statusEl.style.fontSize = '';
+            statusEl.style.lineHeight = '';
+            setSimPhase(0, false);
+            setSimTime(0);
 
-            // Phase 1: Normal operation
+            // Phase 1: Normal (0–5s)
             setTimeout(() => {
-                statusEl.textContent = 'Unit Operating Normally';
-            }, 1000);
+                statusEl.textContent = 'Normal Operation · Pipeline & Detection OK';
+            }, 2000);
 
-            // Phase 2: Leakage starts
+            // Phase 2: Leakage (5–14s)
             setTimeout(() => {
-                statusEl.textContent = '⚠️ Leakage Detected';
+                setSimPhase(1, false);
+                schematic.className = 'sim-pipe-schematic phase-1';
+                if (captionEl) captionEl.textContent = 'Leak: dead-leg corrosion, H₂ escaping';
+                statusEl.textContent = 'Hydrogen Leak Detected · Dead-leg Corrosion';
                 statusEl.className = 'simulation-status warning';
-                
                 const leakageInterval = setInterval(() => {
-                    leakage += 0.5;
+                    leakage += 0.25;
                     const leakagePercent = Math.min(leakage / 10 * 100, 100);
                     leakageBar.style.width = leakagePercent + '%';
                     leakageRate.textContent = leakage.toFixed(1) + ' m³/min';
                     leakageRateOverlay.textContent = leakage.toFixed(1) + ' m³/min';
+                    if (leakage >= 5) clearInterval(leakageInterval);
+                }, 700);
+            }, 5000);
 
-                    if (leakage >= 5) {
-                        clearInterval(leakageInterval);
-                    }
-                }, 300);
-            }, 2000);
-
-            // Phase 3: Concentration building up
+            // Phase 3: Concentration rising (14–22s)
             setTimeout(() => {
-                statusEl.textContent = '⚠️ Hydrogen Concentration Rising...';
-                statusEl.className = 'simulation-status warning';
-                
+                setSimPhase(2, false);
+                schematic.className = 'sim-pipe-schematic phase-2';
+                if (captionEl) captionEl.textContent = 'Concentration building, approaching LEL (4%)';
+                statusEl.textContent = 'H₂ Concentration Rising · Approaching LEL';
                 const concentrationInterval = setInterval(() => {
-                    concentration += 0.15;
+                    concentration += 0.08;
                     const concentrationPercent = Math.min(concentration / 8 * 100, 100);
                     concentrationBar.style.width = concentrationPercent + '%';
                     concentrationValue.textContent = concentration.toFixed(1) + '%';
                     concentrationValueOverlay.textContent = concentration.toFixed(1) + '%';
+                    if (concentration >= 3.5) concentrationBar.style.background = 'linear-gradient(90deg, var(--warning), var(--danger))';
+                    if (concentration >= 4.0) clearInterval(concentrationInterval);
+                }, 800);
+            }, 14000);
 
-                    // Change color when approaching explosive limit
-                    if (concentration >= 3.5) {
-                        concentrationBar.style.background = 'linear-gradient(90deg, var(--warning), var(--danger))';
-                    }
-
-                    if (concentration >= 4.0) {
-                        clearInterval(concentrationInterval);
-                    }
-                }, 400);
-            }, 4000);
-
-            // Phase 4: Explosive limit reached
+            // Phase 4: Explosive limit (22–28s)
             setTimeout(() => {
-                statusEl.textContent = '⚠️⚠️ EXPLOSIVE LIMIT REACHED!';
+                setSimPhase(3, true);
+                schematic.className = 'sim-pipe-schematic phase-3';
+                if (captionEl) captionEl.textContent = 'At LEL: detection/alarm failed, ignition risk';
+                statusEl.textContent = 'Explosive Limit Reached! Detection/Alarm Failed';
                 statusEl.className = 'simulation-status danger';
-                detectionStatus.textContent = 'ALARM FAILED';
+                detectionStatus.textContent = 'FAILED';
                 detectionStatus.style.color = 'var(--danger)';
-                
                 const detectionInterval = setInterval(() => {
-                    detection -= 20;
-                    detectionBar.style.width = detection + '%';
-                    if (detection <= 0) {
-                        detection = 0;
-                        clearInterval(detectionInterval);
-                    }
-                }, 200);
-            }, 7000);
+                    detection -= 10;
+                    detectionBar.style.width = Math.max(0, detection) + '%';
+                    if (detection <= 0) clearInterval(detectionInterval);
+                }, 400);
+            }, 22000);
 
-            // Phase 5: Explosion
+            // Phase 5: Explosion (28s)
             setTimeout(() => {
-                statusEl.textContent = '💥 EXPLOSION OCCURRED!';
+                if (simTimeInterval) clearInterval(simTimeInterval);
+                setSimPhase(4, true);
+                schematic.className = 'sim-pipe-schematic phase-4';
+                if (captionEl) captionEl.textContent = 'Explosion: blast wave';
+                statusEl.textContent = 'Explosion Occurred';
                 statusEl.className = 'simulation-status danger';
-                
-                // Create explosion effect
                 const explosion = document.createElement('div');
                 explosion.className = 'explosion-effect';
                 document.body.appendChild(explosion);
-                
+                setTimeout(() => explosion.remove(), 1200);
                 setTimeout(() => {
-                    explosion.remove();
-                }, 1000);
-
-                // Show final results
-                setTimeout(() => {
-                    statusEl.innerHTML = 'Blast Wave Impact: 2.5 km<br>Economic Loss: 480 Million JPY<br>Extensive Building Damage';
-                    statusEl.style.fontSize = '1.1rem';
+                    statusEl.innerHTML = 'Blast Impact ~2.5 km · Economic Loss ~480M JPY · Severe Building Damage';
+                    statusEl.style.fontSize = '1rem';
                     statusEl.style.lineHeight = '1.6';
                 }, 1500);
-            }, 9000);
+            }, 28000);
+        }
+
+        function simulateLeakage() {
+            runLeakageSimulation();
         }
 
         function closeSimulation() {
             const panel = document.getElementById('simulationPanel');
             panel.classList.remove('active');
             document.body.style.overflow = 'auto';
-            
-            // Reset simulation
+            if (simTimeInterval) clearInterval(simTimeInterval);
+            const schematic = document.getElementById('simPipeSchematic');
+            if (schematic) schematic.className = 'sim-pipe-schematic phase-0';
+            const cap = document.getElementById('simModelCaption');
+            if (cap) cap.textContent = 'Normal: pipeline + dead-leg, no leak';
             setTimeout(() => {
-                document.getElementById('simStatus').textContent = 'System Normal';
-                document.getElementById('simStatus').className = 'simulation-status';
+                const s = document.getElementById('simStatus');
+                if (s) { s.textContent = 'System Normal · HDS Unit Operating'; s.className = 'simulation-status'; s.style.fontSize = ''; s.style.lineHeight = ''; }
                 document.getElementById('concentrationBar').style.width = '0%';
-                document.getElementById('concentrationBar').style.background = 'linear-gradient(90deg, var(--primary), var(--danger))';
+                document.getElementById('concentrationBar').style.background = 'linear-gradient(90deg, var(--primary), var(--warning))';
                 document.getElementById('concentrationValue').textContent = '0.0%';
                 document.getElementById('concentrationValueOverlay').textContent = '0.0%';
                 document.getElementById('leakageBar').style.width = '0%';
@@ -1137,6 +1540,8 @@
                 document.getElementById('detectionBar').style.width = '100%';
                 document.getElementById('detectionStatus').textContent = 'Active';
                 document.getElementById('detectionStatus').style.color = '';
+                setSimPhase(-1);
+                setSimTime(0);
             }, 300);
         }
 
@@ -1177,21 +1582,22 @@
         window.addEventListener('DOMContentLoaded', () => {
             createParticles();
             animateTimeline();
-            
-            // Delay statistics animation
-            setTimeout(() => {
-                const observer = new IntersectionObserver((entries) => {
-                    entries.forEach(entry => {
-                        if (entry.isIntersecting) {
-                            animateStats();
-                            observer.unobserve(entry.target);
-                        }
-                    });
+
+            // Statistics animation only when user scrolls to the stats section
+            const statsObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        animateStats();
+                        statsObserver.unobserve(entry.target);
+                    }
                 });
-                document.querySelectorAll('.stats-grid').forEach(grid => {
-                    observer.observe(grid);
-                });
-            }, 500);
+            }, {
+                threshold: 0.25,
+                rootMargin: '0px 0px -35% 0px'
+            });
+            document.querySelectorAll('.stats-grid').forEach(grid => {
+                statsObserver.observe(grid);
+            });
         });
 
         // Navigation bar scroll effect
